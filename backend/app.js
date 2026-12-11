@@ -69,6 +69,15 @@ app.use(express.static("public"));
 
 app.use(cookieParser())
 
+// Health check endpoint for uptime/cron monitors (registered before global rate limiter)
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "ok",
+        uptime: Math.floor(process.uptime()),
+        timestamp: new Date().toISOString(),
+    });
+});
+
 import { globalLimiter } from "./middlewares/rateLimit.middlewares.js";
 // Apply rate limiting globally to all requests
 app.use(globalLimiter);
